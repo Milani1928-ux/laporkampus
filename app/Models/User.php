@@ -105,4 +105,16 @@ class User extends Authenticatable
     {
         return self::ROLES[$this->role] ?? ucfirst((string) $this->role);
     }
+
+    /**
+     * Resolve the default dashboard route name for this user's role.
+     */
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_PETUGAS => 'petugas.dashboard',
+            default => 'pelapor.dashboard',
+        };
+    }
 }
