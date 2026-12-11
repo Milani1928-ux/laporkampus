@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Pelapor\ComplaintController as PelaporComplaintController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +42,11 @@ Route::middleware('auth')->group(function (): void {
         ->prefix('pelapor')
         ->name('pelapor.')
         ->group(function (): void {
-            Route::view('/dashboard', 'pelapor.dashboard')->name('dashboard');
+            Route::get('/dashboard', [PelaporComplaintController::class, 'dashboard'])->name('dashboard');
+            Route::get('/complaints/create', [PelaporComplaintController::class, 'create'])->name('complaints.create');
+            Route::post('/complaints', [PelaporComplaintController::class, 'store'])->name('complaints.store');
+            Route::get('/complaints/{complaint}', [PelaporComplaintController::class, 'show'])->name('complaints.show');
+            Route::post('/complaints/{complaint}/reply', [PelaporComplaintController::class, 'reply'])->name('complaints.reply');
+            Route::get('/complaints/{complaint}/print', [PelaporComplaintController::class, 'print'])->name('complaints.print');
         });
 });
