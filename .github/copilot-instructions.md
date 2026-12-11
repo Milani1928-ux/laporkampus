@@ -4,6 +4,7 @@
 - **Nama Aplikasi:** LaporKampus (Aplikasi Pengaduan Fasilitas & Layanan Kampus)
 - **Pembuat:** Milani Nuril Sandi (NIM: `231011400889`, Kelas: `07TPLP021`)
 - **Mata Kuliah:** Tugas Projek Akhir Pemrograman Web 2 (`22TIF0433`)
+- **Dosen Pengampu:** Jaka Sutresna, S.Kom., M.Kom.
 
 ## Stack Teknologi
 - **Backend:** PHP 8.x, Laravel, MySQL (`db_laporkampus`)

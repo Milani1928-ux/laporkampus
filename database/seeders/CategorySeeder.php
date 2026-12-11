@@ -15,27 +15,19 @@ class CategorySeeder extends Seeder
         $categories = [
             [
                 'name' => 'Fasilitas Ruang Kelas',
-                'description' => 'Kerusakan kursi, meja, papan tulis, proyektor, layar, dan perlengkapan ruang kuliah.',
+                'description' => 'Kerusakan kursi, meja, papan tulis, proyektor, AC, lampu, serta perlengkapan ruang perkuliahan.',
             ],
             [
-                'name' => 'Sarana Kebersihan & Sanitasi',
-                'description' => 'Kondisi toilet, ketersediaan air bersih, tempat sampah, serta kebersihan koridor dan taman.',
+                'name' => 'Jaringan & Wi-Fi',
+                'description' => 'Gangguan koneksi Wi-Fi kampus, akses jaringan lokal, serta layanan infrastruktur TI.',
             ],
             [
-                'name' => 'Jaringan Internet & TI',
-                'description' => 'Gangguan Wi-Fi kampus, perangkat komputer laboratorium, serta layanan sistem informasi.',
+                'name' => 'Kebersihan & Sanitasi',
+                'description' => 'Kondisi kebersihan toilet, ketersediaan air bersih, tempat sampah, koridor, dan area taman kampus.',
             ],
             [
-                'name' => 'Kelistrikan & Pendingin Ruangan',
-                'description' => 'Kerusakan AC, kipas angin, lampu penerangan, sakelar, dan stop kontak.',
-            ],
-            [
-                'name' => 'Keamanan & Parkir',
-                'description' => 'Pengelolaan area parkir, penerangan jalan malam hari, CCTV, dan ketertiban lingkungan kampus.',
-            ],
-            [
-                'name' => 'Layanan Administrasi & Akademik',
-                'description' => 'Pelayanan loket tata usaha, perpustakaan, administrasi perkuliahan, dan kemahasiswaan.',
+                'name' => 'Layanan Akademik & Lab',
+                'description' => 'Pelayanan administrasi akademik, perangkat komputer laboratorium, dan fasilitas penunjang praktikum.',
             ],
         ];
 

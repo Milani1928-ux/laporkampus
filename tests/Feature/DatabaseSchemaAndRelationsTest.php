@@ -20,9 +20,9 @@ class DatabaseSchemaAndRelationsTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertDatabaseCount('users', 6);
-        $this->assertDatabaseCount('categories', 6);
-        $this->assertDatabaseCount('complaints', 5);
+        $this->assertDatabaseCount('users', 4);
+        $this->assertDatabaseCount('categories', 4);
+        $this->assertDatabaseCount('complaints', 6);
         $this->assertGreaterThan(0, ComplaintResponse::count());
         $this->assertGreaterThan(0, ComplaintLog::count());
 
@@ -50,7 +50,7 @@ class DatabaseSchemaAndRelationsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $dateCode = now()->format('Ymd');
-        $this->assertSame("ADU-{$dateCode}-0006", Complaint::generateTicketNumber());
+        $this->assertSame("ADU-{$dateCode}-0007", Complaint::generateTicketNumber());
 
         $categoryInUse = Category::has('complaints')->firstOrFail();
         $this->expectException(QueryException::class);
