@@ -1,59 +1,113 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LaporKampus — Aplikasi Pengaduan Fasilitas & Layanan Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel** untuk pengelolaan pengaduan fasilitas dan layanan kampus secara terstruktur, transparan, dan terdokumentasi mulai dari pelaporan tiket oleh sivitas akademika hingga tindak lanjut petugas dan rekapitulasi laporan PDF.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Pembuat & Informasi Akademik
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Keterangan | Detail |
+| :--- | :--- |
+| **Nama Pembuat** | Milani Nuril Sandi |
+| **NIM** | `231011400889` |
+| **Kelas** | `07TPLP021` |
+| **Mata Kuliah** | Pemrograman Web 2 (`22TIF0433`) |
+| **Dosen Pengampu** | Jaka Sutresna, S.Kom., M.Kom. |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama per Peran (Role)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Pelapor (Mahasiswa / Sivitas Akademika)
+- **Registrasi Mandiri & Autentikasi:** Pendaftaran akun pelapor baru (`/register`) dengan pencatatan NIM/identitas dan login otomatis.
+- **Dashboard Pelapor (`/pelapor/dashboard`):** Ringkasan statistik tiket pribadi (*Total*, *Menunggu*, *Diproses*, *Selesai*) serta tabel riwayat laporan dengan filter status.
+- **Kirim Pengaduan Baru (`/pelapor/complaints/create`):** Pembuatan laporan lengkap dengan nomor tiket otomatis format `ADU-YYYYMMDD-XXXX`, lokasi kejadian, deskripsi, dan unggah foto bukti (`jpg`, `jpeg`, `png`, maks. 2 MB) disertai pratinjau gambar.
+- **Detail, Timeline & Diskusi Tiket (`/pelapor/complaints/{complaint}`):** Memantau riwayat perubahan status (`complaint_logs`) dan mengirim pesan balasan diskusi selama status tiket belum `Selesai` atau `Ditolak`.
+- **Cetak Bukti Pengaduan (`/pelapor/complaints/{complaint}/print`):** Halaman bukti pengajuan siap cetak (`@media print`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Petugas
+- **Dashboard Petugas (`/petugas/dashboard`):** Statistik keseluruhan pengaduan, ringkasan aduan per kategori, dan daftar tiket aktif berstatus *Menunggu* / *Diproses*.
+- **Daftar & Tindak Lanjut Pengaduan (`/complaints`):** Pencarian tiket berdasarkan nomor tiket, judul, atau lokasi, filter kategori & status, pembaruan status tiket disertai catatan keterangan (tercatat otomatis di `complaint_logs` melalui `DB::transaction()`), serta pengiriman tanggapan resmi dan unggah foto bukti perbaikan (`storage/app/public/responses`).
+- **Rekap & Ekspor Laporan PDF (`/reports` & `/reports/export-pdf`):** Filter laporan berdasarkan rentang tanggal, kategori, dan status, serta unduh laporan PDF resmi.
 
-## Laravel Sponsors
+### 3. Administrator
+- Seluruh kemampuan **Petugas** dalam tindak lanjut pengaduan dan rekapitulasi laporan PDF.
+- **Manajemen Kategori Aduan (`/admin/categories`):** CRUD kategori pengaduan dengan proteksi penghapusan apabila kategori masih memiliki tiket terkait.
+- **Manajemen Pengguna (`/admin/users`):** CRUD akun Admin, Petugas, dan Pelapor, fitur reset kata sandi, serta pengaktifan/penonaktifan status akun (`is_active`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Teknologi yang Digunakan
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- **Backend:** PHP 8.2+, Laravel 12
+- **Database:** MySQL (`db_laporkampus`)
+- **Ekspor PDF:** `barryvdh/laravel-dompdf`
+- **Frontend:** Blade Template kustom (*Clean Civic Blue*: latar `#F8FAFC`, aksen Civic Navy `#1E3A8A` & Slate Blue `#3B82F6`), Bootstrap 5.3 (CDN), Bootstrap Icons (CDN), dan Vanilla JavaScript (tanpa template admin siap pakai dan tanpa jQuery)
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Panduan Instalasi Lokal
 
-## Code of Conduct
+1. **Clone repositori dan masuk ke direktori proyek:**
+   ```bash
+   git clone https://github.com/Milani1928-ux/laporkampus.git
+   cd laporkampus
+   ```
+2. **Pasang dependensi Composer:**
+   ```bash
+   composer install
+   ```
+3. **Salin dan sesuaikan file konfigurasi `.env`:**
+   ```bash
+   cp .env.example .env
+   ```
+   Pastikan pengaturan utama di `.env`:
+   ```env
+   APP_NAME="LaporKampus"
+   APP_TIMEZONE=Asia/Jakarta
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_laporkampus
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+4. **Generate application key:**
+   ```bash
+   php artisan key:generate
+   ```
+5. **Buat database MySQL `db_laporkampus`, lalu jalankan migrasi & seeder:**
+   ```bash
+   php artisan migrate --seed
+   ```
+6. **Buat symbolic link penyimpanan publik untuk foto lampiran:**
+   ```bash
+   php artisan storage:link
+   ```
+7. **Jalankan server pengembangan lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi melalui `http://127.0.0.1:8000` (atau `http://localhost/laporkampus/public` pada XAMPP Apache).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Akun Login Demo
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Kata sandi seluruh akun demo berikut adalah: **`password`**
 
-## License
+| Peran | Nama | NIM / NIP | Email | URL Dashboard |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin** | Admin Sarpras | `ADM-001` | `admin@laporkampus.test` | `/admin/dashboard` |
+| **Petugas** | Andi Petugas Teknis | `PTG-001` | `petugas@laporkampus.test` | `/petugas/dashboard` |
+| **Pelapor 1** | Milani Nuril Sandi | `231011400889` | `milani@laporkampus.test` | `/pelapor/dashboard` |
+| **Pelapor 2** | Rizky Pratama | `231011400901` | `mahasiswa@laporkampus.test` | `/pelapor/dashboard` |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Pengujian Otomatis
+
+Jalankan seluruh pengujian fitur dan unit dengan perintah:
+```bash
+php artisan test
+```
