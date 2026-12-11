@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ComplaintManagementController;
 use App\Http\Controllers\Pelapor\ComplaintController as PelaporComplaintController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\StaffDashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,15 +33,29 @@ Route::middleware('auth')->group(function (): void {
         ->prefix('admin')
         ->name('admin.')
         ->group(function (): void {
-            Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+            Route::get('/dashboard', [StaffDashboardController::class, 'admin'])->name('dashboard');
+            Route::resource('categories', AdminCategoryController::class)->except(['show']);
+            Route::patch('users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
+            Route::patch('users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
+            Route::resource('users', AdminUserController::class)->except(['show']);
         });
 
     Route::middleware('role:petugas')
         ->prefix('petugas')
         ->name('petugas.')
         ->group(function (): void {
-            Route::view('/dashboard', 'petugas.dashboard')->name('dashboard');
+            Route::get('/dashboard', [StaffDashboardController::class, 'petugas'])->name('dashboard');
         });
+
+    Route::middleware('role:admin,petugas')->group(function (): void {
+        Route::get('/complaints', [ComplaintManagementController::class, 'index'])->name('complaints.index');
+        Route::get('/complaints/{complaint}', [ComplaintManagementController::class, 'show'])->name('complaints.show');
+        Route::patch('/complaints/{complaint}/status', [ComplaintManagementController::class, 'updateStatus'])->name('complaints.status');
+        Route::post('/complaints/{complaint}/respond', [ComplaintManagementController::class, 'respond'])->name('complaints.respond');
+
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export-pdf');
+    });
 
     Route::middleware('role:pelapor')
         ->prefix('pelapor')
